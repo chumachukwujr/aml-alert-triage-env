@@ -1,0 +1,22 @@
+{
+  "generator": "private synthetic case generator (not shipped)",
+  "rules_baseline": "rules-typology-v1",
+  "reporting_threshold_ngn": 5000000.0,
+  "reporting_threshold_citation": "Money Laundering (Prevention and Prohibition) Act, 2022 (Act No. 14, 2022), s. 11(1)",
+  "splits": {
+    "train": {
+      "corpus_seed": 31,
+      "borderline_seed": 4242
+    },
+    "eval": {
+      "corpus_seed": 5150,
+      "borderline_seed": 9191
+    },
+    "benchmark450": {
+      "corpus_seed": 20260720,
+      "borderline_seed": 777,
+      "note": "the 4 October 2026 test set"
+    }
+  },
+  "synthetic": true
+}

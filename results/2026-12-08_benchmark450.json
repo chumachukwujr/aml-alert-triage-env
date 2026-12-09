@@ -1,0 +1,666 @@
+[
+ {
+  "run": "aml-alert-triage--qwen--qwen3.5-9b--null--d23485b0",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9244508888888889,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.9555555555555556,
+  "typology": 0.8333333333333334,
+  "brier": 0.046640888888888885,
+  "auc": 0.9886648094315246,
+  "escalation_rate": 0.0,
+  "alert_precision": 0.9056603773584906,
+  "alert_recall": 1.0,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 10,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 225,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 3,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 3,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 14,
+    "share_positive": 0.42857142857142855
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 195,
+    "share_positive": 0.9538461538461539
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 0.9966666666666667,
+    "typology": 0.98,
+    "alert_rate": 0.31,
+    "escalation_rate": 0.0
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.62,
+    "typology": 0.62,
+    "alert_rate": 0.38,
+    "escalation_rate": 0.0
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 0.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "qwen/qwen3.5-9b",
+  "names": "neutral",
+  "split": "benchmark450",
+  "date": "2026-12-08",
+  "harness": "null",
+  "provider": "Prime Inference"
+ },
+ {
+  "run": "aml-alert-triage--qwen--qwen3.5-9b--null--d71c1219",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9329441666666667,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.9644444444444444,
+  "typology": 0.8377777777777777,
+  "brier": 0.03489,
+  "auc": 0.9920260012919897,
+  "escalation_rate": 0.0,
+  "alert_precision": 0.9230769230769231,
+  "alert_recall": 1.0,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 122,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 120,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 1,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 11,
+    "share_positive": 0.5454545454545454
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 196,
+    "share_positive": 0.9489795918367347
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 1.0,
+    "typology": 0.9766666666666667,
+    "alert_rate": 0.30666666666666664,
+    "escalation_rate": 0.0
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.68,
+    "typology": 0.68,
+    "alert_rate": 0.32,
+    "escalation_rate": 0.0
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 0.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "qwen/qwen3.5-9b",
+  "names": "original",
+  "split": "benchmark450",
+  "date": "2026-12-08",
+  "harness": "null",
+  "provider": "Prime Inference"
+ },
+ {
+  "run": "aml-alert-triage--google--gemma-4-26b-a4b-it--null--087cd379",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9501125,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.9488888888888889,
+  "typology": 0.9466666666666667,
+  "brier": 0.04399444444444444,
+  "auc": 0.9865653262273901,
+  "escalation_rate": 0.0,
+  "alert_precision": 0.8930232558139535,
+  "alert_recall": 1.0,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 192,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 43,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 60,
+    "share_positive": 0.6666666666666666
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 155,
+    "share_positive": 0.9806451612903225
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 0.30666666666666664,
+    "escalation_rate": 0.0
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.54,
+    "typology": 0.54,
+    "alert_rate": 0.46,
+    "escalation_rate": 0.0
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 0.98,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "google/gemma-4-26b-a4b-it",
+  "names": "neutral",
+  "split": "benchmark450",
+  "date": "2026-12-08",
+  "harness": "null",
+  "provider": "Prime Inference"
+ },
+ {
+  "run": "aml-alert-triage--google--gemma-4-26b-a4b-it--null--0c037842",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9912,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.9955555555555555,
+  "typology": 0.9822222222222222,
+  "brier": 0.008533333333333334,
+  "auc": 0.9995356912144703,
+  "escalation_rate": 0.0,
+  "alert_precision": 0.9896907216494846,
+  "alert_recall": 1.0,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 232,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 24,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 25,
+    "share_positive": 0.92
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 169,
+    "share_positive": 1.0
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 0.30666666666666664,
+    "escalation_rate": 0.0
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.96,
+    "typology": 0.96,
+    "alert_rate": 0.04,
+    "escalation_rate": 0.0
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 0.88,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "google/gemma-4-26b-a4b-it",
+  "names": "original",
+  "split": "benchmark450",
+  "date": "2026-12-08",
+  "harness": "null",
+  "provider": "Prime Inference"
+ },
+ {
+  "run": "aml-alert-triage--openai--gpt-oss-20b--null--6074d3ca",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.873804,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.8811111111111111,
+  "typology": 0.8288888888888889,
+  "brier": 0.09589511111111111,
+  "auc": 0.9283046673126615,
+  "escalation_rate": 0.03777777777777778,
+  "alert_precision": 0.8113207547169812,
+  "alert_recall": 0.9717514124293786,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 135,
+    "share_positive": 0.007407407407407408
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 89,
+    "share_positive": 0.0898876404494382
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 7,
+    "share_positive": 0.7142857142857143
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 13,
+    "share_positive": 0.8461538461538461
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 130,
+    "share_positive": 0.7615384615384615
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 76,
+    "share_positive": 0.8947368421052632
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 0.9983333333333333,
+    "typology": 0.94,
+    "alert_rate": 0.30333333333333334,
+    "escalation_rate": 0.0033333333333333335
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.18,
+    "typology": 0.16,
+    "alert_rate": 0.8,
+    "escalation_rate": 0.04
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 0.76,
+    "typology": 0.78,
+    "alert_rate": 0.62,
+    "escalation_rate": 0.28
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 0.88,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "openai/gpt-oss-20b",
+  "names": "neutral",
+  "split": "benchmark450",
+  "date": "2026-12-08",
+  "harness": "null",
+  "provider": "Prime Inference"
+ },
+ {
+  "run": "aml-alert-triage--openai--gpt-oss-20b--null--bc1d843c",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9278337222222222,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.9322222222222222,
+  "typology": 0.9044444444444445,
+  "brier": 0.057554,
+  "auc": 0.9668826711886305,
+  "escalation_rate": 0.02,
+  "alert_precision": 0.8779342723004695,
+  "alert_recall": 1.0,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 176,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 50,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 5,
+    "share_positive": 0.6
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 14,
+    "share_positive": 0.5
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 136,
+    "share_positive": 0.8602941176470589
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 69,
+    "share_positive": 0.9420289855072463
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 1.0,
+    "typology": 0.9733333333333334,
+    "alert_rate": 0.30666666666666664,
+    "escalation_rate": 0.0
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.44,
+    "typology": 0.4,
+    "alert_rate": 0.52,
+    "escalation_rate": 0.08
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 0.95,
+    "typology": 0.96,
+    "alert_rate": 0.9,
+    "escalation_rate": 0.1
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 0.94,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "openai/gpt-oss-20b",
+  "names": "original",
+  "split": "benchmark450",
+  "date": "2026-12-08",
+  "harness": "null",
+  "provider": "Prime Inference"
+ },
+ {
+  "run": "aml-alert-triage--qwen--qwen4-35b-a3b--null--1e7ad308",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9110792777777779,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.8966666666666666,
+  "typology": 0.9288888888888889,
+  "brier": 0.0779051111111111,
+  "auc": 0.9731508397932817,
+  "escalation_rate": 0.10444444444444445,
+  "alert_precision": 0.9171974522292994,
+  "alert_recall": 0.935064935064935,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 215,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 33,
+    "share_positive": 0.36363636363636365
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 39,
+    "share_positive": 0.8205128205128205
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 22,
+    "share_positive": 0.7272727272727273
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 118,
+    "share_positive": 0.923728813559322
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 23,
+    "share_positive": 1.0
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 0.9983333333333333,
+    "typology": 1.0,
+    "alert_rate": 0.30333333333333334,
+    "escalation_rate": 0.0033333333333333335
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.65,
+    "typology": 0.58,
+    "alert_rate": 0.26,
+    "escalation_rate": 0.18
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 0.49,
+    "typology": 0.78,
+    "alert_rate": 0.18,
+    "escalation_rate": 0.62
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 0.94,
+    "typology": 1.0,
+    "alert_rate": 0.88,
+    "escalation_rate": 0.12
+   }
+  },
+  "model": "qwen/qwen4-35b-a3b",
+  "names": "neutral",
+  "split": "benchmark450",
+  "date": "2026-12-08",
+  "harness": "null",
+  "provider": "Prime Inference"
+ },
+ {
+  "run": "aml-alert-triage--qwen--qwen4-35b-a3b--null--7b8d9e08",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9721017222222222,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.9722222222222222,
+  "typology": 0.9733333333333334,
+  "brier": 0.02937088888888889,
+  "auc": 0.9946705426356589,
+  "escalation_rate": 0.028888888888888888,
+  "alert_precision": 0.96875,
+  "alert_recall": 1.0,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 225,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 20,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 8,
+    "share_positive": 0.375
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 20,
+    "share_positive": 0.8
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 122,
+    "share_positive": 0.9672131147540983
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 55,
+    "share_positive": 1.0
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 0.30666666666666664,
+    "escalation_rate": 0.0
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.81,
+    "typology": 0.76,
+    "alert_rate": 0.12,
+    "escalation_rate": 0.14
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 0.94,
+    "typology": 1.0,
+    "alert_rate": 0.88,
+    "escalation_rate": 0.12
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "qwen/qwen4-35b-a3b",
+  "names": "original",
+  "split": "benchmark450",
+  "date": "2026-12-08",
+  "harness": "null",
+  "provider": "Prime Inference"
+ }
+]

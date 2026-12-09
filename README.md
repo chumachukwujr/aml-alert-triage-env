@@ -155,7 +155,13 @@ requests. The runs above used `-c 8 --env.retries.max-retries 4`.
 
 ## Running it
 
-Install it into a verifiers checkout, as the verifiers docs describe:
+It is on Prime Intellect's Environments Hub as `chumachukwujr/aml-alert-triage`:
+
+```bash
+prime env install chumachukwujr/aml-alert-triage
+```
+
+Or install it from source into a verifiers checkout, as the verifiers docs describe:
 
 ```bash
 git clone https://github.com/PrimeIntellect-ai/verifiers.git && cd verifiers && uv sync

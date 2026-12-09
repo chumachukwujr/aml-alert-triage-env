@@ -153,6 +153,51 @@ These are single runs at default sampling. Differences of a point or two between
 An earlier `gpt-oss-20b` attempt was discarded: over half its calls were refused for too many concurrent
 requests. The runs above used `-c 8 --env.retries.max-retries 4`.
 
+## A first fine-tuning run
+
+Qwen3.5 9B, every parameter trained on the `train` split with Prime Intellect's Hosted Training, 9 December 2026.
+The training data is the 3,900 train cases with neutral names, each paired with the gold reply
+(`tools/build_sft.py`). 60 steps, roughly half a pass over the data, on two H100s
+(`training/sft_qwen35_9b_full.toml`). The checkpoint was then served on a dedicated endpoint and scored on
+all 450 `benchmark450` cases with the same command as the runs above.
+
+| | Untrained `qwen3.5-9b` | Fine-tuned | Rules detector |
+|---|---|---|---|
+| Reward, neutral names | 0.924 | 0.991 | 0.892 |
+| Reward, original names | 0.933 | 0.991 | |
+| Precision | 0.91 | 0.98 | 0.97 |
+| Recall | 1.00 | 1.00 | 0.80 |
+| Near-threshold legitimate accounts alerted on | 38% | 8% | 10% |
+| Weak-structuring cases named STRUCTURING | 0 of 50 | 50 of 50 | 0 of 50 |
+| Escalated | 0% | 0% | 0% |
+
+What it shows:
+
+- **The false-alert gap closes.** The fine-tuned model alerts on 4 of the 50 near-threshold legitimate accounts,
+  fewer than the rules, and still misses no laundering case. Those 4 are its only errors on the 450.
+- **It no longer leans on the names.** With the original names restored the score is the same in every family.
+
+What it does not show:
+
+- **Generalisation.** Train and benchmark cases come from one generator with different seeds. Loss on the `eval`
+  split, which is never trained on, fell from 0.246 to 0.002, so the model learned the generator's patterns.
+  Whether that carries to cases made another way is untested.
+- **Judgement about doubt.** The gold reply never escalates and always states probability 0 or 1, so this run
+  cannot teach when to escalate, and the model never does. That needs a reward, not a gold answer.
+- **A like-for-like serving setup.** The untrained score is from Prime Inference and the fine-tuned score from a
+  dedicated endpoint. Training had thinking mode off; whether each endpoint had it on was not checked.
+- **Repeatability.** One training run, one scoring run per condition.
+
+Notes for anyone repeating it on Hosted Training (December 2026):
+
+- The hosted trainer could not import this environment from the Hub for online evaluation, so the benchmark was
+  scored after training against a deployment of the checkpoint.
+- A LoRA run (`training/sft_qwen35_9b.toml`) trained cleanly and reached a held-out loss of zero, but its
+  checkpoint failed to load for deployment twice, so it has no benchmark score.
+- A full fine-tune of this model ran out of memory on one 80 GB H100 and needed two.
+
+Summaries of both scoring runs are in `results/2026-12-09_finetune_benchmark450.json`.
+
 ## Running it
 
 It is on Prime Intellect's Environments Hub as `chumachukwujr/aml-alert-triage`:
@@ -214,12 +259,13 @@ python3 -m unittest discover -s tests
   across the three splits, and `vf-run` completes full rollouts with rewards and metrics recorded on each trace.
   `tools/score_run.py` reproduces the run's mean reward from the saved traces.
 - **Four open models have been run on it**, once per condition, with no repeats. See "First model results".
+- **One model has been fine-tuned on it**, once. See "A first fine-tuning run".
 - **Synthetic and single-account.** Real layering crosses banks; one account is one bank's slice of it.
 - **Three typologies.** Real monitoring covers many more.
 - **The borderline families are hand-designed.** They show where rules fail. They do not show how often such cases
   occur in a real bank.
 - **Single turn.** A tool-using version, where the agent has to query the account's history through permissioned
-  tools and each call is logged, is the next step.
+  tools and each call is logged, is a next step. So is training against the reward, so that escalation is learned.
 
 ## Layout
 
@@ -231,11 +277,16 @@ aml_alert_triage/
   data/          train.jsonl, eval.jsonl, benchmark450.jsonl, PROVENANCE.json
 tools/
   build_data.py  how the data was exported (needs the private generator)
+  build_sft.py   the train split as a supervised fine-tuning dataset
   baselines.py   no-model baselines and the name-leak measurement
   score_run.py   summary statistics for a vf-run output folder
   stub_model.py  a stand-in model for testing the rollout path
+training/
+  sft_qwen35_9b_full.toml  the full fine-tune reported above
+  sft_qwen35_9b.toml       the LoRA run that could not be deployed
 results/
-  2026-12-08_benchmark450.json  summaries of the eight model runs reported above
+  2026-12-08_benchmark450.json           summaries of the eight model runs reported above
+  2026-12-09_finetune_benchmark450.json  summaries of the two fine-tuned scoring runs
 tests/
   test_scoring.py
 ```

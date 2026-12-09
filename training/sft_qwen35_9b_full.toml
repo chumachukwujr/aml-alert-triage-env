@@ -1,0 +1,53 @@
+# Full-parameter fine-tuning of Qwen3.5 9B on the train split.
+#
+# Same data and volume as sft_qwen35_9b.toml (the LoRA run). That run trained cleanly, but Prime's
+# checkpoint deployment failed twice to load its LoRA checkpoint, so it could not be scored. This
+# config updates every parameter instead, which is the checkpoint shape deployment is built for.
+# Two GPUs: on one H100 the full fine-tune ran out of memory at the first step (weights and
+# gradients are held in 32-bit, about 76 GB for this model). The untrained held-out loss is 0.2464,
+# measured twice already, so validation runs only at the end.
+# Fewer steps and a lower learning rate: the LoRA run's held-out loss reached zero by step 30.
+#
+#   prime train validate training/sft_qwen35_9b_full.toml
+#   prime train training/sft_qwen35_9b_full.toml --volume aml-triage --gpu-type H100_80GB
+mode = "sft"
+name = "aml-triage-sft-qwen35-9b-full"
+max_steps = 60
+
+[model]
+name = "Qwen/Qwen3.5-9B"
+
+[renderer]
+name = "qwen3.5"
+enable_thinking = false
+
+[data]
+seq_len = 2048
+batch_size = 16
+
+[[data.source]]
+name = "aml-triage-train"
+dataset = "datasets/aml-triage-sft"
+
+[val]
+interval = 60
+
+[val.data]
+seq_len = 2048
+batch_size = 16
+
+[[val.data.source]]
+name = "aml-triage-heldout"
+dataset = "datasets/aml-triage-sft-val"
+
+[optim]
+lr = 1e-5
+
+[ckpt]
+interval = 60
+keep_last = 1
+
+[deployment]
+type = "single_node"
+num_train_gpus = 2
+gpus_per_node = 2

@@ -1,0 +1,61 @@
+# Supervised fine-tuning of Qwen3.5 9B (LoRA) on the train split.
+#
+#   python tools/build_sft.py outputs/sft/aml-triage-sft
+#   python tools/build_sft.py outputs/sft/aml-triage-sft-val eval
+#   prime volumes create aml-triage --size 100Gi
+#   prime volumes put aml-triage outputs/sft/aml-triage-sft datasets/
+#   prime volumes put aml-triage outputs/sft/aml-triage-sft-val datasets/
+#   prime train validate training/sft_qwen35_9b.toml
+#   prime train training/sft_qwen35_9b.toml --volume aml-triage --gpu-type H100_80GB
+#
+# One GPU, trainer only. The hosted trainer cannot import a Hub environment (it only loads
+# tasksets already installed in its image), so the benchmark is not scored during the run.
+# Result (9 Dec 2026): trained cleanly, held-out loss 0.246 to 0.000, but Prime's checkpoint
+# deployment could not load the LoRA checkpoint, so it has no benchmark score. See the _full config.
+# The validation loss here is on the eval split, which the model never trains on.
+mode = "sft"
+name = "aml-triage-sft-qwen35-9b"
+max_steps = 120
+
+[model]
+name = "Qwen/Qwen3.5-9B"
+
+[model.lora]
+rank = 16
+alpha = 32
+
+[renderer]
+name = "qwen3.5"
+enable_thinking = false
+
+[data]
+seq_len = 2048
+batch_size = 16
+
+[[data.source]]
+name = "aml-triage-train"
+dataset = "datasets/aml-triage-sft"
+
+[val]
+interval = 30
+eval_on_start = true
+
+[val.data]
+seq_len = 2048
+batch_size = 16
+
+[[val.data.source]]
+name = "aml-triage-heldout"
+dataset = "datasets/aml-triage-sft-val"
+
+[optim]
+lr = 1e-4
+
+[ckpt]
+interval = 120
+keep_last = 1
+
+[deployment]
+type = "single_node"
+num_train_gpus = 1
+gpus_per_node = 1

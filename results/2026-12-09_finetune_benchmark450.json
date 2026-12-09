@@ -1,0 +1,184 @@
+[
+ {
+  "run": "aml-alert-triage--dedicated--dep-q81bqqli--qwen3-5-9b--null--e89a76d0",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9911111111111112,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.9911111111111112,
+  "typology": 0.9911111111111112,
+  "brier": 0.008888888888888889,
+  "auc": 0.9922480620155039,
+  "escalation_rate": 0.0,
+  "alert_precision": 0.9795918367346939,
+  "alert_recall": 1.0,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 254,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 196,
+    "share_positive": 0.9795918367346939
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 0.30666666666666664,
+    "escalation_rate": 0.0
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.92,
+    "typology": 0.92,
+    "alert_rate": 0.08,
+    "escalation_rate": 0.0
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "Qwen/Qwen3.5-9B, full fine-tune, step 60",
+  "names": "neutral",
+  "split": "benchmark450",
+  "date": "2026-12-09",
+  "harness": "null",
+  "provider": "Prime dedicated endpoint serving the run's checkpoint",
+  "training": {
+   "config": "training/sft_qwen35_9b_full.toml",
+   "data": "train split, 3,900 cases, neutral names, gold replies",
+   "steps": 60,
+   "gpus": "2 x H100 80GB",
+   "heldout_loss_before": 0.2464,
+   "heldout_loss_after": 0.002
+  }
+ },
+ {
+  "run": "aml-alert-triage--dedicated--dep-q81bqqli--qwen3-5-9b--null--8dca19a9",
+  "scored": 450,
+  "failed_rollouts": 0,
+  "mean_reward": 0.9911111111111112,
+  "n": 450,
+  "parse_rate": 1.0,
+  "decision": 0.9911111111111112,
+  "typology": 0.9911111111111112,
+  "brier": 0.008888888888888889,
+  "auc": 0.9922480620155039,
+  "escalation_rate": 0.0,
+  "alert_precision": 0.9795918367346939,
+  "alert_recall": 1.0,
+  "calibration_bands": [
+   {
+    "band": "0.0-0.1",
+    "n": 254,
+    "share_positive": 0.0
+   },
+   {
+    "band": "0.1-0.3",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.3-0.5",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.5-0.7",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.7-0.9",
+    "n": 0,
+    "share_positive": null
+   },
+   {
+    "band": "0.9-1.0",
+    "n": 196,
+    "share_positive": 0.9795918367346939
+   }
+  ],
+  "by_family": {
+   "generated": {
+    "n": 300,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 0.30666666666666664,
+    "escalation_rate": 0.0
+   },
+   "near_threshold_legit": {
+    "n": 50,
+    "decision": 0.92,
+    "typology": 0.92,
+    "alert_rate": 0.08,
+    "escalation_rate": 0.0
+   },
+   "small_mule": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   },
+   "weak_structuring": {
+    "n": 50,
+    "decision": 1.0,
+    "typology": 1.0,
+    "alert_rate": 1.0,
+    "escalation_rate": 0.0
+   }
+  },
+  "model": "Qwen/Qwen3.5-9B, full fine-tune, step 60",
+  "names": "original",
+  "split": "benchmark450",
+  "date": "2026-12-09",
+  "harness": "null",
+  "provider": "Prime dedicated endpoint serving the run's checkpoint",
+  "training": {
+   "config": "training/sft_qwen35_9b_full.toml",
+   "data": "train split, 3,900 cases, neutral names, gold replies",
+   "steps": 60,
+   "gpus": "2 x H100 80GB",
+   "heldout_loss_before": 0.2464,
+   "heldout_loss_after": 0.002
+  }
+ }
+]
